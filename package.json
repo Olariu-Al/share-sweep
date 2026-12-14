@@ -1,0 +1,27 @@
+{
+  "name": "share-sweep",
+  "version": "0.1.0",
+  "description": "Hygiene check for outbound 1Claw shares: flags link shares, long expiry, no view limit; optional revoke, exit 1 for CI",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "share-sweep": "src/share-sweep.ts"
+  },
+  "scripts": {
+    "share-sweep": "node src/share-sweep.ts",
+    "build": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "seed": "node --env-file-if-exists=.env scripts/seed.ts",
+    "smoke": "ONECLAW_SMOKE=1 node --env-file-if-exists=.env --test test/smoke.test.ts"
+  },
+  "dependencies": {
+    "@1claw/sdk": "^0.63.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
